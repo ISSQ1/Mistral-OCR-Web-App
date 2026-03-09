@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mistral OCR Text Extractor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for standard icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="background-decorations">
+        <!-- Abstract cloud/wave shapes -->
+        <div class="cloud cloud-1"></div>
+        <div class="cloud cloud-2"></div>
+        <div class="wave wave-1"></div>
+        <div class="wave wave-2"></div>
+    </div>
+
+    <main class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-file-image"></i>
+                    <span class="ocr-badge">OCR</span>
+                </div>
+                <h1>OCR TEXT EXTRACTOR</h1>
+            </div>
+            <nav class="nav-links">
+                <a href="#" class="active">Home</a>
+                <a href="#">Features</a>
+                <a href="#">Support</a>
+            </nav>
+            <div class="header-actions">
+                <button class="login-btn">Login</button>
+                <button class="menu-btn"><i class="fa-solid fa-bars"></i></button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <section class="hero-section">
+            <h2>Extract Text from Images & PDFs</h2>
+            <p>Convert images and documents into editable text</p>
+        </section>
+
+        <!-- Main Workspace -->
+        <div class="workspace-wrapper">
+            <!-- Upload Area -->
+            <section class="upload-area" id="drop-zone">
+                <input type="file" id="file-input" accept="image/*,application/pdf" hidden>
+                
+                <div class="upload-icons">
+                    <div class="icon-img"><i class="fa-regular fa-image"></i></div>
+                    <div class="icon-pdf">PDF</div>
+                </div>
+                
+                <h3>Upload Image or PDF</h3>
+                <button class="browse-btn" id="browse-btn">Browse Files</button>
+                
+                <div class="separator">
+                    <span>or</span>
+                </div>
+                
+                <div class="drag-drop-zone">
+                    <i class="fa-solid fa-play"></i> <span>Drag & Drop Files Here</span>
+                </div>
+                
+                <div id="file-preview" class="file-preview hidden">
+                    <i class="fa-solid fa-file-check"></i>
+                    <span id="file-name">No file selected</span>
+                    <button id="remove-file-btn"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+            </section>
+
+            <!-- Decorative Illustration -->
+            <div class="floating-illustration">
+                <div class="doc-back"></div>
+                <div class="doc-front">
+                    <div class="lines"></div>
+                    <div class="lines"></div>
+                    <div class="lines"></div>
+                    <div class="lines short"></div>
+                </div>
+                <div class="magnifying-glass">
+                    <div class="glass-lens">T</div>
+                    <div class="glass-handle"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features List -->
+        <section class="features-list">
+            <div class="feature-item">
+                <div class="feature-icon"><i class="fa-solid fa-check"></i></div>
+                <div class="feature-text">
+                    <h4>Accurate Text Recognition</h4>
+                    <p>AI Powered OCR</p>
+                </div>
+            </div>
+            
+            <div class="feature-divider"></div>
+            
+            <div class="feature-item">
+                <div class="feature-icon"><i class="fa-solid fa-globe"></i></div>
+                <div class="feature-text">
+                    <h4>Supports Multiple Languages</h4>
+                    <p>Arabic, English & More</p>
+                </div>
+            </div>
+            
+            <div class="feature-divider"></div>
+            
+            <div class="feature-item">
+                <div class="feature-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                <div class="feature-text">
+                    <h4>Fast & Secure</h4>
+                    <p>Your Files are Safe</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- API Key & Action -->
+        <section class="action-section">
+            <div class="api-key-container">
+                <i class="fa-solid fa-key"></i>
+                <input type="password" id="mistral-api-key" placeholder="Enter Mistral API Key here..." autocomplete="off">
+                <button id="save-key-btn" title="Save API Key" class="icon-btn"><i class="fa-regular fa-floppy-disk"></i></button>
+            </div>
+            
+            <button class="convert-btn" id="convert-btn">
+                <span>Convert to Text</span>
+                <div class="spinner hidden" id="loading-spinner"></div>
+            </button>
+        </section>
+        
+        <!-- Results Modal -->
+        <div id="result-modal" class="modal hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Extraction Result</h3>
+                    <button id="close-modal"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <div class="modal-body">
+                    <textarea id="extracted-text" readonly></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button id="save-txt-btn" class="secondary-btn"><i class="fa-solid fa-download"></i> Save as TXT</button>
+                    <button id="copy-text-btn"><i class="fa-regular fa-copy"></i> Copy Text</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
